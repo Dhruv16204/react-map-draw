@@ -11,6 +11,8 @@ A clean, TypeScript-first replacement for the deprecated Google Maps `DrawingMan
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-16A34A?style=flat-square)](./package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F172A?style=flat-square)](./LICENSE)
 
+**[Live Docs & Interactive Demo →](https://react-map-draw.vercel.app/)** · **[npm](https://www.npmjs.com/package/react-map-draw)** · **[GitHub](https://github.com/Dhruv16204/react-map-draw)**
+
 </div>
 
 ---

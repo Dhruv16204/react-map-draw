@@ -61,6 +61,14 @@
     "geojson",
     "maps"
   ],
+  "homepage": "https://react-map-draw.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dhruv16204/react-map-draw.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Dhruv16204/react-map-draw/issues"
+  },
   "author": "Dhruv Solanki",
   "license": "MIT"
 }
