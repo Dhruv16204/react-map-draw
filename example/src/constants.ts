@@ -22,32 +22,32 @@ export const TOOLS: {
   name: string
   hint: string
 }[] = [
-  {
-    id: 'polygon',
-    name: 'Polygon',
-    hint: 'Click to place vertices. Click start point or double-click to close. Backspace or right-click to undo.',
-  },
-  {
-    id: 'rectangle',
-    name: 'Rectangle',
-    hint: 'Click first corner, then click opposite corner. Esc to cancel.',
-  },
-  {
-    id: 'circle',
-    name: 'Circle',
-    hint: 'Click center point, then click to set radius. Esc to cancel.',
-  },
-  {
-    id: 'path',
-    name: 'Path',
-    hint: 'Click to add geodesic segments. Double-click to finish. Backspace or right-click to undo.',
-  },
-  {
-    id: 'point',
-    name: 'Point',
-    hint: 'Click anywhere on the map to place a marker.',
-  },
-]
+    {
+      id: 'polygon',
+      name: 'Polygon',
+      hint: 'Click to place vertices. Click start point or double-click to close. Backspace or right-click to undo.',
+    },
+    {
+      id: 'rectangle',
+      name: 'Rectangle',
+      hint: 'Click first corner, then click opposite corner. Esc to cancel.',
+    },
+    {
+      id: 'circle',
+      name: 'Circle',
+      hint: 'Click center point, then click to set radius. Esc to cancel.',
+    },
+    {
+      id: 'path',
+      name: 'Path',
+      hint: 'Click to add geodesic segments. Double-click to finish. Backspace or right-click to undo.',
+    },
+    {
+      id: 'point',
+      name: 'Point',
+      hint: 'Click anywhere on the map to place a marker.',
+    },
+  ]
 
 export const DISTANCE_UNITS: { value: Units; label: string }[] = [
   { value: 'meters', label: 'm' },

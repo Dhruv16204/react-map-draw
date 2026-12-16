@@ -47,7 +47,7 @@ export function Navbar() {
           </a>
           <a
             className="nav-icon-link"
-            href="https://github.com"
+            href="https://github.com/Dhruv16204/react-map-draw"
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub repository"

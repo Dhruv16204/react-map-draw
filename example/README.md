@@ -40,9 +40,3 @@ Open **http://localhost:5173** to launch the playground.
 | **Unit conversion** | Toggle `m / km / ft / mi` and `m² / ft² / ha / ac` in the `Inspector` tab |
 | **GeoJSON export** | Open the `GeoJSON` tab in the sidebar to inspect or `Copy JSON` for the `FeatureCollection` |
 | **Map style** | Switch between `Map`, `Dark`, and `Satellite` in the top-right control |
-
-## Docs
-
-- [Getting Started](./GETTING_STARTED.md)
-- [API Reference](./API_REFERENCE.md)
-- [Code Walkthrough](./CODE_WALKTHROUGH.md)

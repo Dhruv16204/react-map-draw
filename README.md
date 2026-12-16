@@ -206,11 +206,9 @@ npm run dev
 
 Open **http://localhost:5173** in your browser.
 
-### Additional Repo Docs
+### Docs & Interactive Website
 
-- [`example/GETTING_STARTED.md`](./example/GETTING_STARTED.md) — step-by-step setup & tutorial
-- [`example/API_REFERENCE.md`](./example/API_REFERENCE.md) — full prop, utility, and type reference
-- [`example/CODE_WALKTHROUGH.md`](./example/CODE_WALKTHROUGH.md) — architecture & file-by-file breakdown
+- [`website/`](./website) — standalone documentation & interactive zero-API-key workbench
 - [`example/README.md`](./example/README.md) — playground feature checklist
 
 ---
