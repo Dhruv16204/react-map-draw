@@ -1,0 +1,55 @@
+# react-map-draw
+
+> A lightweight, zero-dependency React toolkit for Google Maps drawing, geometry calculations, GeoJSON round-trips, and geofencing. Built as a TypeScript-first replacement for the deprecated Google Maps DrawingManager.
+
+- Website: https://react-map-draw.vercel.app/
+- npm Package: https://www.npmjs.com/package/react-map-draw
+- GitHub Repository: https://github.com/Dhruv16204/react-map-draw
+- License: MIT
+- Version: 1.0.1
+
+## Installation
+
+```bash
+npm install react-map-draw
+```
+
+Requires React 18 or 19 (`react`, `react-dom` peer dependencies) and the Google Maps JavaScript API loaded with `libraries=geometry`.
+
+## Components
+
+- `MapProvider`: Required context wrapper accepting `map: google.maps.Map`, optional `mode`, and `onModeChange`.
+- `ShapeLayer`: Declaratively renders `AnyShape[]` arrays on the map with optional `clickable`, `onShapeClick`, and `style`.
+- `PolygonTool`: Draws closed polygons with live dashed preview, translucent fill preview, snap-to-close start vertex, self-intersection protection, `editable`, `initialPositions`, `minVertices`, and `closeThresholdMeters`.
+- `RectangleTool`: Two-click rectangle drawing with `editable`, `multiple`, and `initialBounds`.
+- `CircleTool`: Center + radius circle drawing with `editable`, `multiple`, `initialCenter`, and `initialRadius`.
+- `PathTool`: Multi-point straight-line geodesic polyline tool with `editable` and `initialPositions`.
+- `PointTool`: Single coordinate picker with optional marker (`showMarker`, `markerOptions`, `cursor`).
+
+## Drawing Shortcuts
+
+- `Right-click`, `Backspace`, or `Ctrl+Z` / `Cmd+Z`: Undo last vertex (`PolygonTool`, `PathTool`) or clear active draft (`RectangleTool`, `CircleTool`).
+- `Escape`: Cancel current draft.
+- `Double-click`: Complete `PolygonTool` or `PathTool`.
+
+## Geometry & Geofencing Utilities
+
+- `isPointInShape(point, shape)`: Uniform containment check for `PolygonShape`, `RectangleShape`, or `CircleShape`.
+- `isPointInPolygon(point, positions)`: Spherical containment via `google.maps.geometry.poly.containsLocation`.
+- `isPointInCircle(point, center, radiusMeters)`: Spherical distance check.
+- `isPointInRectangle(point, bounds)`: Bounds check with antimeridian wrap handling.
+- `circleToPolygon(center, radiusMeters, steps = 64)`: Geodesic polygon approximation for GeoJSON/PostGIS.
+- `getShapeBounds(shape)` & `fitMapToShapes(map, shapes, padding = 48)`: Bounding boxes and map framing.
+- `computeDistance`, `computePathLength`, `computePolygonArea`, `computePolygonPerimeter`, `computeCircleArea`, `computeRectangleArea`, `computeCentroid`, `hasSelfIntersection`, `toGoogleLatLng`, `fromGoogleLatLng`.
+
+## GeoJSON Utilities
+
+- `shapeToGeoJSON(shape)` & `shapesToGeoJSON(shapes)`: Serialize `AnyShape` / `AnyShape[]` to GeoJSON `Feature` / `FeatureCollection`.
+- `geoJSONToShape(feature)` & `geoJSONToShapes(collection)`: Parse GeoJSON back into typed `AnyShape` / `AnyShape[]` preserving circle radius and rectangle bounds.
+- `geoJSONToLatLngs(feature)`: Extract `{ lat, lng }[]` coordinates from GeoJSON features.
+
+## Units, Guards & Hooks
+
+- `convertDistance`, `convertArea`, `formatDistance` (`meters`, `kilometers`, `feet`, `miles`), `formatArea` (`sqm`, `sqft`, `hectares`, `acres`).
+- `isMapsLoaded()`, `isGeometryLoaded()`.
+- `useUndoRedo(initial, { enableKeyboard? })`, `useMapContext()`.

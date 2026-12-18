@@ -6,17 +6,147 @@
     <title>react-map-draw — Drawing, Geometry &amp; Geofencing for Google Maps in React</title>
     <meta
       name="description"
-      content="A lightweight, zero-dependency React toolkit for Google Maps drawing, geometry calculations, GeoJSON round-trips, and geofencing."
+      content="A lightweight, zero-dependency React toolkit for Google Maps drawing, geometry calculations, GeoJSON round-trips, and geofencing. Modern replacement for Google Maps DrawingManager."
     />
+    <meta
+      name="keywords"
+      content="react-map-draw, react google maps drawing, google maps polygon drawing react, google maps geofencing react, DrawingManager alternative, GeoJSON google maps react, ShapeLayer, PolygonTool, CircleTool, RectangleTool"
+    />
+    <meta name="author" content="Dhruv Solanki" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#2563EB" />
+    <link rel="canonical" href="https://react-map-draw.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="react-map-draw" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://react-map-draw.vercel.app/" />
+    <meta property="og:title" content="react-map-draw — Drawing, Geometry &amp; Geofencing for Google Maps in React" />
+    <meta
+      property="og:description"
+      content="Zero-dependency React components and geometry utilities for Google Maps: PolygonTool, RectangleTool, CircleTool, PathTool, PointTool, ShapeLayer, GeoJSON export/import, and geofencing."
+    />
+    <meta property="og:image" content="https://react-map-draw.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="react-map-draw interactive React toolkit for Google Maps drawing, geometry, GeoJSON, and geofencing" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="react-map-draw — Drawing, Geometry &amp; Geofencing for Google Maps in React" />
+    <meta
+      name="twitter:description"
+      content="Zero-dependency React toolkit for Google Maps drawing, geometry calculations, GeoJSON round-trips, and geofencing."
+    />
+    <meta name="twitter:image" content="https://react-map-draw.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="react-map-draw interactive React toolkit preview card" />
+
+    <!-- Fonts (non-render-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      />
+    </noscript>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://react-map-draw.vercel.app/#website",
+            "name": "react-map-draw",
+            "url": "https://react-map-draw.vercel.app/",
+            "description": "Documentation and interactive playground for react-map-draw, a zero-dependency React toolkit for Google Maps drawing, geometry, GeoJSON, and geofencing."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://react-map-draw.vercel.app/#software",
+            "name": "react-map-draw",
+            "alternateName": "react-map-draw npm package",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Cross-platform",
+            "softwareVersion": "1.0.1",
+            "license": "https://opensource.org/licenses/MIT",
+            "url": "https://react-map-draw.vercel.app/",
+            "installUrl": "https://www.npmjs.com/package/react-map-draw",
+            "downloadUrl": "https://www.npmjs.com/package/react-map-draw",
+            "description": "A lightweight, zero-dependency React toolkit for Google Maps drawing (PolygonTool, RectangleTool, CircleTool, PathTool, PointTool), ShapeLayer rendering, GeoJSON export/import, and point-in-shape geofencing.",
+            "author": {
+              "@type": "Person",
+              "name": "Dhruv Solanki"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://react-map-draw.vercel.app/#source",
+            "name": "react-map-draw",
+            "codeRepository": "https://github.com/Dhruv16204/react-map-draw",
+            "programmingLanguage": ["TypeScript", "React", "JavaScript"],
+            "runtimePlatform": "React 18 / React 19 + Google Maps JavaScript API",
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://react-map-draw.vercel.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why use react-map-draw instead of Google Maps DrawingManager?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Google deprecated the native Drawing library in Google Maps JavaScript API. react-map-draw replaces DrawingManager with declarative React components (PolygonTool, RectangleTool, CircleTool, PathTool, PointTool), TypeScript discriminated-union shapes, self-intersection protection, built-in Undo/Cancel shortcuts, GeoJSON export/import, and geofencing helpers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does react-map-draw work with @react-google-maps/api and @vis.gl/react-google-maps?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. MapProvider accepts any google.maps.Map instance, so react-map-draw works with @react-google-maps/api (onLoad), @vis.gl/react-google-maps (useMap()), or the raw Google Maps JavaScript API with the geometry library enabled."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does react-map-draw have runtime dependencies or work in React 18 and React 19?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "react-map-draw has zero runtime dependencies and supports React 18 and React 19 as peer dependencies."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does react-map-draw support GeoJSON export, import, and geofencing?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. It exports shapeToGeoJSON, shapesToGeoJSON, geoJSONToShape, geoJSONToShapes, geoJSONToLatLngs, and isPointInShape for point-in-polygon, point-in-rectangle, and point-in-circle geofence checks, plus spherical geometry helpers."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

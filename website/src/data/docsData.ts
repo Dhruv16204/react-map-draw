@@ -334,3 +334,80 @@ export type CircleShape = {
 
 export type AreaShape = PolygonShape | RectangleShape | CircleShape
 export type AnyShape = PointShape | PathShape | AreaShape`
+
+export type ComparisonItem = {
+  aspect: string
+  legacy: string
+  modern: string
+}
+
+export type FaqItem = {
+  question: string
+  answer: string
+}
+
+export const WHY_REPLACE_ITEMS: ComparisonItem[] = [
+  {
+    aspect: 'API & Lifecycle',
+    legacy: 'Deprecated imperative google.maps.drawing.DrawingManager requiring manual event listeners and overlay cleanup.',
+    modern: 'Declarative React components (<PolygonTool />, <RectangleTool />, <CircleTool />, <PathTool />, <PointTool />) with automatic mount/unmount cleanup.',
+  },
+  {
+    aspect: 'State & Storage',
+    legacy: 'Imperative Google Maps overlay instances tied to map references and difficult to persist directly.',
+    modern: 'Plain serializable { lat, lng } discriminated-union objects (AnyShape) ready for React state, Redux, Zustand, or PostgreSQL/JSON.',
+  },
+  {
+    aspect: 'GeoJSON & Spatial Math',
+    legacy: 'Requires custom glue code to export rectangles/circles to GeoJSON or run point-in-shape geofence checks.',
+    modern: 'Built-in shapesToGeoJSON / geoJSONToShapes round-trip plus isPointInShape, circleToPolygon, fitMapToShapes, and unit formatters.',
+  },
+  {
+    aspect: 'UX & Safety Guards',
+    legacy: 'No built-in self-intersection prevention, keyboard undo, or runtime geometry library checks.',
+    modern: 'Self-intersection detection on polygons, Ctrl+Z / Backspace / Right-click / Escape shortcuts, and isMapsLoaded() / isGeometryLoaded() guards.',
+  },
+]
+
+export const VIS_GL_CODE = `import { Map, useMap } from '@vis.gl/react-google-maps'
+import { MapProvider, ShapeLayer, CircleTool, isPointInShape } from 'react-map-draw'
+
+function ZoneEditor({ shapes, onAdd }) {
+  const map = useMap()
+  if (!map) return null
+
+  return (
+    <MapProvider map={map}>
+      <ShapeLayer shapes={shapes} />
+      <CircleTool editable onComplete={onAdd} />
+    </MapProvider>
+  )
+}`
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: 'Why use react-map-draw instead of Google Maps DrawingManager?',
+    answer:
+      'Google deprecated the native Drawing library in the Google Maps JavaScript API. react-map-draw replaces DrawingManager with declarative React components (PolygonTool, RectangleTool, CircleTool, PathTool, PointTool), TypeScript discriminated-union shapes, self-intersection protection, built-in Undo/Cancel shortcuts, GeoJSON export/import, and geofencing helpers.',
+  },
+  {
+    question: 'Does react-map-draw work with @react-google-maps/api and @vis.gl/react-google-maps?',
+    answer:
+      'Yes. MapProvider accepts any google.maps.Map instance, so it integrates cleanly with @react-google-maps/api (via onLoad), @vis.gl/react-google-maps (via useMap()), or a vanilla google.maps.Map container with libraries=geometry loaded.',
+  },
+  {
+    question: 'Does react-map-draw have any runtime dependencies or support React 19?',
+    answer:
+      'react-map-draw has zero runtime dependencies and declares React 18 and React 19 as peer dependencies, shipping tree-shakeable ESM, CJS, and strict TypeScript declarations.',
+  },
+  {
+    question: 'How does GeoJSON export and import handle circles and rectangles?',
+    answer:
+      'shapeToGeoJSON and shapesToGeoJSON serialize every shape to standard GeoJSON Geometry and FeatureCollection objects while preserving shape metadata so geoJSONToShape and geoJSONToShapes can restore typed CircleShape (center + radiusMeters) and RectangleShape (bounds) instances cleanly.',
+  },
+  {
+    question: 'Can I check if a coordinate or driver location is inside a drawn zone?',
+    answer:
+      'Yes. Call isPointInShape(point, shape) for any PolygonShape, RectangleShape, or CircleShape—or use isPointInPolygon, isPointInRectangle, and isPointInCircle directly.',
+  },
+]

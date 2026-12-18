@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { INSTALL_COMMANDS, QUICK_START_CODE } from './data/docsData'
+import { Analytics } from '@vercel/analytics/react'
+import { INSTALL_COMMANDS, QUICK_START_CODE, VIS_GL_CODE, WHY_REPLACE_ITEMS, FAQ_ITEMS } from './data/docsData'
 import { Navbar } from './components/Navbar'
 import { CodeBlock } from './components/CodeBlock'
 import { InteractivePlayground } from './components/InteractivePlayground'
@@ -165,8 +166,50 @@ export default function App() {
               </div>
 
               <div>
-                <CodeBlock code={QUICK_START_CODE} title="App.tsx" language="tsx" />
+                <CodeBlock code={QUICK_START_CODE} title="App.tsx (@react-google-maps/api)" language="tsx" />
               </div>
+            </div>
+
+            <div className="visgl-grid">
+              <div className="visgl-copy">
+                <span className="eyebrow">Library Agnostic</span>
+                <h3>Works cleanly with @vis.gl/react-google-maps</h3>
+                <p className="section-sub" style={{ marginTop: 8 }}>
+                  <code>MapProvider</code> accepts any <code>google.maps.Map</code> reference, including Google&apos;s official <code>useMap()</code> hook in <code>@vis.gl/react-google-maps</code>.
+                </p>
+              </div>
+              <CodeBlock code={VIS_GL_CODE} title="ZoneEditor.tsx (@vis.gl/react-google-maps)" language="tsx" />
+            </div>
+          </div>
+        </section>
+
+        {/* Why Replace DrawingManager */}
+        <section id="why-react-map-draw" className="section">
+          <div className="container">
+            <div className="section-head">
+              <div>
+                <span className="eyebrow">Migration &amp; Architecture</span>
+                <h2>Why replace DrawingManager with react-map-draw</h2>
+              </div>
+              <p className="section-sub">
+                Built as a modern, declarative React replacement for the deprecated Google Maps Drawing library—without heavyweight runtime dependencies.
+              </p>
+            </div>
+
+            <div className="compare-grid">
+              {WHY_REPLACE_ITEMS.map((item) => (
+                <article key={item.aspect} className="compare-card">
+                  <h3>{item.aspect}</h3>
+                  <div className="compare-row">
+                    <span className="compare-tag legacy">Legacy DrawingManager</span>
+                    <p>{item.legacy}</p>
+                  </div>
+                  <div className="compare-row">
+                    <span className="compare-tag modern">react-map-draw</span>
+                    <p>{item.modern}</p>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -176,6 +219,30 @@ export default function App() {
 
         {/* Utilities, GeoJSON & Types */}
         <UtilitiesReference />
+
+        {/* Frequently Asked Questions */}
+        <section id="faq" className="section section-alt">
+          <div className="container">
+            <div className="section-head">
+              <div>
+                <span className="eyebrow">FAQ</span>
+                <h2>Frequently asked questions</h2>
+              </div>
+              <p className="section-sub">
+                Answers covering Google Maps DrawingManager migration, library compatibility, GeoJSON serialization, and geofencing.
+              </p>
+            </div>
+
+            <div className="faq-list">
+              {FAQ_ITEMS.map((item) => (
+                <article key={item.question} className="faq-card">
+                  <h3>{item.question}</h3>
+                  <p>{item.answer}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       <footer className="site-footer">
@@ -189,12 +256,17 @@ export default function App() {
             <a href="#installation">Get Started</a>
             <a href="#tools">Components</a>
             <a href="#utilities">Utilities</a>
+            <a href="#faq">FAQ</a>
+            <a href="https://github.com/Dhruv16204/react-map-draw" target="_blank" rel="noreferrer">
+              GitHub
+            </a>
             <a href="https://www.npmjs.com/package/react-map-draw" target="_blank" rel="noreferrer">
               npm
             </a>
           </div>
         </div>
       </footer>
+      <Analytics />
     </div>
   )
 }

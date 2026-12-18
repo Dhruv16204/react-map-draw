@@ -1,7 +1,7 @@
 {
   "name": "react-map-draw",
   "version": "1.0.1",
-  "description": "A lightweight React toolkit for Google Maps drawing, geometry, and geofencing",
+  "description": "Lightweight, zero-dependency React toolkit for Google Maps drawing, geometry calculations, GeoJSON round-trips, and geofencing — modern DrawingManager replacement.",
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.cjs",
@@ -53,13 +53,18 @@
     "react",
     "google-maps",
     "drawing",
+    "drawing-manager",
+    "geofencing",
+    "geojson",
     "polygon",
     "rectangle",
     "circle",
+    "polyline",
     "geometry",
-    "geofencing",
-    "geojson",
-    "maps"
+    "maps",
+    "react-google-maps",
+    "vis-gl-react-google-maps",
+    "typescript"
   ],
   "homepage": "https://react-map-draw.vercel.app",
   "repository": {

@@ -301,6 +301,7 @@ export function InteractivePlayground() {
                     key={t}
                     type="button"
                     className={`wb-btn ${mode === t ? 'active' : ''}`}
+                    aria-pressed={mode === t}
                     onClick={() => switchMode(t)}
                   >
                     <ShapeIcon kind={t} />
@@ -311,6 +312,7 @@ export function InteractivePlayground() {
                 <button
                   type="button"
                   className={`wb-btn ${mode === 'geofence' ? 'active' : ''}`}
+                  aria-pressed={mode === 'geofence'}
                   onClick={() => switchMode('geofence')}
                 >
                   <CrosshairIcon />
@@ -347,7 +349,7 @@ export function InteractivePlayground() {
             </div>
 
             <div className="wb-hint-bar">
-              <span className={notice ? 'wb-notice' : ''}>
+              <span className={notice ? 'wb-notice' : ''} role="status" aria-live="polite">
                 {notice || MODE_HINTS[mode]}
               </span>
               {cursor && (
@@ -368,6 +370,8 @@ export function InteractivePlayground() {
                 ref={svgRef}
                 viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
                 className="wb-svg"
+                role="img"
+                aria-label="Interactive vector map canvas for drawing polygons, rectangles, circles, paths, points, and testing geofence containment"
                 onClick={handleCanvasClick}
                 onDoubleClick={handleDoubleClick}
                 onContextMenu={handleRightClick}
@@ -377,6 +381,7 @@ export function InteractivePlayground() {
                 }}
                 onMouseLeave={() => setCursor(null)}
               >
+                <title>Interactive Google Maps Drawing &amp; Geofencing Playground</title>
                 {/* Cartographic vector map backdrop */}
                 <rect width={VIEW_WIDTH} height={VIEW_HEIGHT} fill="#f4f6f8" />
                 <path
@@ -776,7 +781,7 @@ export function InteractivePlayground() {
               )}
 
               {testPoint && (
-                <div className={`ins-fence ${testPoint.inside ? 'inside' : 'outside'}`}>
+                <div className={`ins-fence ${testPoint.inside ? 'inside' : 'outside'}`} role="status" aria-live="polite">
                   {testPoint.inside ? 'Point is INSIDE an area shape' : 'Point is OUTSIDE all area shapes'}
                 </div>
               )}

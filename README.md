@@ -8,10 +8,10 @@ A clean, TypeScript-first replacement for the deprecated Google Maps `DrawingMan
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18%20%7C%2019-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-16A34A?style=flat-square)](./package.json)
-[![License: MIT](https://img.shields.io/badge/License-MIT-0F172A?style=flat-square)](./LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-16A34A?style=flat-square)](https://github.com/Dhruv16204/react-map-draw/blob/main/package.json)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0F172A?style=flat-square)](https://github.com/Dhruv16204/react-map-draw/blob/main/LICENSE)
 
-**[Live Docs & Interactive Demo →](https://react-map-draw.vercel.app/)** · **[npm](https://www.npmjs.com/package/react-map-draw)** · **[GitHub](https://github.com/Dhruv16204/react-map-draw)**
+**[Live Docs & Interactive Demo →](https://react-map-draw.vercel.app/)** · **[npm](https://www.npmjs.com/package/react-map-draw)** · **[GitHub](https://github.com/Dhruv16204/react-map-draw)** · **[Issues](https://github.com/Dhruv16204/react-map-draw/issues)**
 
 </div>
 
@@ -27,6 +27,17 @@ A clean, TypeScript-first replacement for the deprecated Google Maps `DrawingMan
 - **GeoJSON Round-Trip**: `shapeToGeoJSON`, `shapesToGeoJSON`, `geoJSONToShape`, `geoJSONToShapes`, `geoJSONToLatLngs`
 - **Unit Conversion**: `convertDistance`, `convertArea`, `formatDistance`, `formatArea` (`m`, `km`, `ft`, `mi`, `m²`, `ft²`, `ha`, `ac`)
 - **Zero Runtime Dependencies**: Dual ESM + CJS bundle with strict `.d.ts` declarations
+
+---
+
+## Why `react-map-draw`?
+
+Google deprecated the native `google.maps.drawing.DrawingManager` library in the Google Maps JavaScript API. `react-map-draw` replaces imperative drawing managers with React-first primitives built directly on standard Google Maps overlays and the Google Maps Geometry library:
+
+* **Declarative Component API**: Mount `<PolygonTool />`, `<RectangleTool />`, `<CircleTool />`, `<PathTool />`, or `<PointTool />` inside `<MapProvider>` and clean up overlays automatically on unmount.
+* **Serializable State**: Receive plain `{ lat, lng }` TypeScript discriminated unions (`AnyShape`) instead of vendor-locked map overlay instances—safe for Redux, Zustand, and JSON APIs.
+* **Map-Wrapper Agnostic**: Works alongside `@react-google-maps/api`, `@vis.gl/react-google-maps`, or a raw `google.maps.Map` instance.
+* **Production UX Out of the Box**: Includes polygon self-intersection guards, `Ctrl+Z` / `Backspace` / `Right-click` / `Escape` shortcuts, unit formatters, and full GeoJSON round-trip helpers.
 
 ---
 
@@ -94,6 +105,27 @@ export function App() {
         )}
       </GoogleMap>
     </LoadScript>
+  )
+}
+```
+
+### Using `@vis.gl/react-google-maps`
+
+`MapProvider` accepts any `google.maps.Map` instance, so you can pass `useMap()` directly:
+
+```tsx
+import { useMap } from '@vis.gl/react-google-maps'
+import { MapProvider, ShapeLayer, CircleTool } from 'react-map-draw'
+
+function ZoneEditor({ shapes, onAdd }) {
+  const map = useMap()
+  if (!map) return null
+
+  return (
+    <MapProvider map={map}>
+      <ShapeLayer shapes={shapes} />
+      <CircleTool editable onComplete={onAdd} />
+    </MapProvider>
   )
 }
 ```
@@ -190,7 +222,7 @@ import {
 
 ## Example Playground
 
-A minimal interactive playground is included in [`example/`](./example) to test every tool, `<ShapeLayer />`, `fitMapToShapes`, geofence checking (`isPointInShape`), unit conversions, map styles (`Map` / `Dark` / `Satellite`), and GeoJSON export.
+A minimal interactive playground is included in [`example/`](https://github.com/Dhruv16204/react-map-draw/tree/main/example) to test every tool, `<ShapeLayer />`, `fitMapToShapes`, geofence checking (`isPointInShape`), unit conversions, map styles (`Map` / `Dark` / `Satellite`), and GeoJSON export.
 
 ```bash
 # 1. Build the library at the repo root
@@ -210,8 +242,31 @@ Open **http://localhost:5173** in your browser.
 
 ### Docs & Interactive Website
 
-- [`website/`](./website) — standalone documentation & interactive zero-API-key workbench
-- [`example/README.md`](./example/README.md) — playground feature checklist
+- [Interactive Docs Website](https://react-map-draw.vercel.app/) ([`website/`](https://github.com/Dhruv16204/react-map-draw/tree/main/website)) — documentation, prop reference & zero-API-key SVG workbench
+- [`example/README.md`](https://github.com/Dhruv16204/react-map-draw/blob/main/example/README.md) — playground feature checklist
+
+---
+
+## FAQ
+
+**Does `react-map-draw` support React 18 and React 19?**
+Yes. Both React `^18.0.0` and `^19.0.0` are supported as peer dependencies with zero runtime dependencies.
+
+**How do I prevent overlapping or invalid polygons?**
+`PolygonTool` checks `hasSelfIntersection` automatically before closing and invokes `onSelfIntersection` without discarding your in-progress vertices.
+
+**Can I store drawn circles and rectangles in GeoJSON and reload them later?**
+Yes. `shapesToGeoJSON(shapes)` writes standard GeoJSON features with metadata, and `geoJSONToShapes(collection)` restores typed `CircleShape` (`center`, `radiusMeters`) and `RectangleShape` (`bounds`) objects.
+
+---
+
+## Contributing
+
+Contributions, bug reports, and documentation improvements are welcome:
+
+1. Fork [Dhruv16204/react-map-draw](https://github.com/Dhruv16204/react-map-draw) and create a feature branch.
+2. Run `npm run type-check`, `npm run lint`, `npm test`, and `npm run build` before opening a pull request.
+3. Open an issue at [GitHub Issues](https://github.com/Dhruv16204/react-map-draw/issues) for bugs or feature requests.
 
 ---
 
@@ -228,4 +283,4 @@ npm run build        # Build ESM + CJS + .d.ts bundles into dist/
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](https://github.com/Dhruv16204/react-map-draw/blob/main/LICENSE) © Dhruv Solanki

@@ -1138,6 +1138,108 @@ kbd {
   align-items: start;
 }
 
+.tool-stack,
+.util-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.visgl-grid {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.visgl-copy h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.compare-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-alt);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.compare-card h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.compare-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.compare-row p {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.compare-tag {
+  width: fit-content;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.compare-tag.legacy {
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+}
+
+.compare-tag.modern {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.faq-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 20px;
+}
+
+.faq-card h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.faq-card p {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
 /* ── Footer ───────────────────────────────────── */
 
 .site-footer {
@@ -1191,6 +1293,9 @@ kbd {
   .hero-grid,
   .workbench,
   .install-grid,
+  .visgl-grid,
+  .compare-grid,
+  .faq-list,
   .tool-detail-top,
   .util-grid,
   .types-layout {

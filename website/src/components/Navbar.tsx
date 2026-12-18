@@ -20,7 +20,7 @@ export function Navbar() {
             </svg>
           </span>
           <span className="brand-name">react-map-draw</span>
-          <span className="version-badge">v1.0.0</span>
+          <span className="version-badge">v1.0.1</span>
         </a>
 
         <nav className="nav-links" aria-label="Primary">
@@ -29,6 +29,7 @@ export function Navbar() {
           <a href="#tools">Components</a>
           <a href="#utilities">Utilities</a>
           <a href="#types">Types</a>
+          <a href="#faq">FAQ</a>
         </nav>
 
         <div className="nav-actions">

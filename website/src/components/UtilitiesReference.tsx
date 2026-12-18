@@ -2,9 +2,18 @@ import { useState } from 'react'
 import { GEOFENCE_CODE, GEOJSON_CODE, TYPES_CODE, UNITS_HOOKS_CODE } from '../data/docsData'
 import { CodeBlock } from './CodeBlock'
 
-type UtilTab = 'geofence' | 'geojson' | 'units'
+type UtilFilter = 'all' | 'geofence' | 'geojson' | 'units'
 
 type FnItem = { sig: string; desc: string }
+
+type UtilSection = {
+  id: Exclude<UtilFilter, 'all'>
+  label: string
+  title: string
+  fileTitle: string
+  code: string
+  items: FnItem[]
+}
 
 const GEOFENCE_FNS: FnItem[] = [
   { sig: 'isPointInShape(point, shape)', desc: 'Check containment for any Polygon, Rectangle, or Circle' },
@@ -32,23 +41,36 @@ const UNITS_FNS: FnItem[] = [
   { sig: 'useMapContext()', desc: 'Access map, mode, and setMode inside <MapProvider>' },
 ]
 
-export function UtilitiesReference() {
-  const [tab, setTab] = useState<UtilTab>('geofence')
+const UTIL_SECTIONS: UtilSection[] = [
+  {
+    id: 'geofence',
+    label: 'Geofencing & Bounds',
+    title: 'Spatial & Containment Functions',
+    fileTitle: 'geofence-and-bounds.ts',
+    code: GEOFENCE_CODE,
+    items: GEOFENCE_FNS,
+  },
+  {
+    id: 'geojson',
+    label: 'GeoJSON Round-Trip',
+    title: 'Full FeatureCollection Serialization',
+    fileTitle: 'geojson-roundtrip.ts',
+    code: GEOJSON_CODE,
+    items: GEOJSON_FNS,
+  },
+  {
+    id: 'units',
+    label: 'Units, Guards & Hooks',
+    title: 'Conversions, Runtime Guards & Hooks',
+    fileTitle: 'units-and-hooks.ts',
+    code: UNITS_HOOKS_CODE,
+    items: UNITS_FNS,
+  },
+]
 
-  const items = tab === 'geofence' ? GEOFENCE_FNS : tab === 'geojson' ? GEOJSON_FNS : UNITS_FNS
-  const title =
-    tab === 'geofence'
-      ? 'Spatial & Containment Functions'
-      : tab === 'geojson'
-        ? 'Full FeatureCollection Serialization'
-        : 'Conversions, Runtime Guards & Hooks'
-  const code = tab === 'geofence' ? GEOFENCE_CODE : tab === 'geojson' ? GEOJSON_CODE : UNITS_HOOKS_CODE
-  const fileTitle =
-    tab === 'geofence'
-      ? 'geofence-and-bounds.ts'
-      : tab === 'geojson'
-        ? 'geojson-roundtrip.ts'
-        : 'units-and-hooks.ts'
+export function UtilitiesReference() {
+  const [filter, setFilter] = useState<UtilFilter>('all')
+  const visibleSections = filter === 'all' ? UTIL_SECTIONS : UTIL_SECTIONS.filter((s) => s.id === filter)
 
   return (
     <>
@@ -64,43 +86,45 @@ export function UtilitiesReference() {
             </p>
           </div>
 
-          <div className="tool-tabs" role="tablist">
+          <div className="tool-tabs" role="group" aria-label="Filter utility categories">
             <button
               type="button"
-              className={`tool-tab ${tab === 'geofence' ? 'active' : ''}`}
-              onClick={() => setTab('geofence')}
+              aria-pressed={filter === 'all'}
+              className={`tool-tab ${filter === 'all' ? 'active' : ''}`}
+              onClick={() => setFilter('all')}
             >
-              Geofencing &amp; Bounds
+              All Utilities ({UTIL_SECTIONS.length})
             </button>
-            <button
-              type="button"
-              className={`tool-tab ${tab === 'geojson' ? 'active' : ''}`}
-              onClick={() => setTab('geojson')}
-            >
-              GeoJSON Round-Trip
-            </button>
-            <button
-              type="button"
-              className={`tool-tab ${tab === 'units' ? 'active' : ''}`}
-              onClick={() => setTab('units')}
-            >
-              Units, Guards &amp; Hooks
-            </button>
+            {UTIL_SECTIONS.map((sec) => (
+              <button
+                key={sec.id}
+                type="button"
+                aria-pressed={filter === sec.id}
+                className={`tool-tab ${filter === sec.id ? 'active' : ''}`}
+                onClick={() => setFilter(sec.id)}
+              >
+                {sec.label}
+              </button>
+            ))}
           </div>
 
-          <div className="util-grid">
-            <div className="util-list-card">
-              <h3>{title}</h3>
-              <ul className="fn-list">
-                {items.map((fn) => (
-                  <li className="fn-item" key={fn.sig}>
-                    <code>{fn.sig}</code>
-                    <span>{fn.desc}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <CodeBlock code={code} title={fileTitle} language="ts" />
+          <div className="util-stack">
+            {visibleSections.map((sec) => (
+              <article key={sec.id} id={`util-${sec.id}`} className="util-grid">
+                <div className="util-list-card">
+                  <h3>{sec.title}</h3>
+                  <ul className="fn-list">
+                    {sec.items.map((fn) => (
+                      <li className="fn-item" key={fn.sig}>
+                        <code>{fn.sig}</code>
+                        <span>{fn.desc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <CodeBlock code={sec.code} title={sec.fileTitle} language="ts" />
+              </article>
+            ))}
           </div>
         </div>
       </section>
