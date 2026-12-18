@@ -2,11 +2,8 @@ import { useState } from 'react'
 import { TOOL_DOCS, type ToolDoc } from '../data/docsData'
 import { CodeBlock } from './CodeBlock'
 
-type ToolFilter = 'all' | ToolDoc['id']
-
 export function ToolsReference() {
-  const [selectedId, setSelectedId] = useState<ToolFilter>('all')
-  const visibleDocs = selectedId === 'all' ? TOOL_DOCS : TOOL_DOCS.filter((t) => t.id === selectedId)
+  const [selectedId, setSelectedId] = useState<ToolDoc['id']>('polygon')
 
   return (
     <section id="tools" className="section">
@@ -21,20 +18,15 @@ export function ToolsReference() {
           </p>
         </div>
 
-        <div className="tool-tabs" role="group" aria-label="Filter component reference">
-          <button
-            type="button"
-            aria-pressed={selectedId === 'all'}
-            className={`tool-tab ${selectedId === 'all' ? 'active' : ''}`}
-            onClick={() => setSelectedId('all')}
-          >
-            All Components ({TOOL_DOCS.length})
-          </button>
+        <div className="tool-tabs" role="tablist" aria-label="Component reference">
           {TOOL_DOCS.map((t) => (
             <button
               key={t.id}
+              id={`tab-${t.id}`}
               type="button"
-              aria-pressed={selectedId === t.id}
+              role="tab"
+              aria-selected={selectedId === t.id}
+              aria-controls={`tool-${t.id}`}
               className={`tool-tab ${selectedId === t.id ? 'active' : ''}`}
               onClick={() => setSelectedId(t.id)}
             >
@@ -43,9 +35,17 @@ export function ToolsReference() {
           ))}
         </div>
 
-        <div className="tool-stack">
-          {visibleDocs.map((doc) => (
-            <article key={doc.id} id={`tool-${doc.id}`} className="tool-detail-card">
+        {TOOL_DOCS.map((doc) => {
+          const isActive = selectedId === doc.id
+          return (
+            <article
+              key={doc.id}
+              id={`tool-${doc.id}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${doc.id}`}
+              hidden={!isActive}
+              className="tool-detail-card"
+            >
               <div className="tool-detail-top">
                 <div className="tool-detail-info">
                   <div className="tool-title-row">
@@ -80,8 +80,8 @@ export function ToolsReference() {
                 </table>
               </div>
             </article>
-          ))}
-        </div>
+          )
+        })}
       </div>
     </section>
   )

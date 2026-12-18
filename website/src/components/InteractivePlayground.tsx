@@ -51,13 +51,19 @@ const SAMPLE_SHAPES: AnyShape[] = [
 ]
 
 const MODE_HINTS: Record<ActiveMode, string> = {
-  polygon: 'Click to place vertices. Click the green start dot or double-click to close. Right-click or Backspace to undo.',
-  rectangle: 'Click first corner, move cursor, then click opposite corner. Esc to cancel.',
-  circle: 'Click center point, move cursor to size radius, then click to finish. Esc to cancel.',
-  path: 'Click to place waypoints, double-click to finish geodesic path. Right-click or Backspace to undo.',
+  polygon: 'Click vertices · Green dot or double-click closes · Right-click undoes',
+  rectangle: 'Click first corner, then opposite corner to finish · Esc cancels',
+  circle: 'Click center, size radius, then click to finish · Esc cancels',
+  path: 'Click waypoints · Double-click finishes path · Right-click undoes',
   point: 'Click anywhere on the map canvas to drop a coordinate pin.',
-  geofence: 'Click anywhere on the map to test isPointInShape() against drawn polygons, rectangles, and circles.',
+  geofence: 'Click map to test isPointInShape() against drawn area shapes.',
 }
+
+const GEOFENCE_SNIPPET = `import { isPointInShape } from 'react-map-draw'
+
+const insideAnyZone = areaShapes.some((shape) =>
+  isPointInShape(testCoordinate, shape)
+)`
 
 const SHAPE_COLORS: Record<AnyShape['type'], string> = {
   polygon: '#2563EB',
@@ -262,6 +268,8 @@ export function InteractivePlayground() {
     [shapes]
   )
   const activeToolDoc = TOOL_DOCS.find((d) => d.id === (mode === 'geofence' ? 'polygon' : mode))
+  const reactSnippet = mode === 'geofence' ? GEOFENCE_SNIPPET : (activeToolDoc?.code ?? '')
+  const reactTitle = mode === 'geofence' ? 'isPointInShape.ts' : `${activeToolDoc?.name ?? 'PolygonTool'}.tsx`
 
   function summarizeShape(s: AnyShape): string {
     switch (s.type) {
@@ -349,14 +357,12 @@ export function InteractivePlayground() {
             </div>
 
             <div className="wb-hint-bar">
-              <span className={notice ? 'wb-notice' : ''} role="status" aria-live="polite">
+              <span className={notice ? 'wb-notice' : 'wb-hint-text'} role="status" aria-live="polite">
                 {notice || MODE_HINTS[mode]}
               </span>
-              {cursor && (
-                <code className="wb-coords">
-                  {cursor.lat.toFixed(4)}, {cursor.lng.toFixed(4)}
-                </code>
-              )}
+              <code className={`wb-coords ${cursor ? '' : 'idle'}`}>
+                {cursor ? `${cursor.lat.toFixed(4)}, ${cursor.lng.toFixed(4)}` : '——.————, ——.————'}
+              </code>
             </div>
 
             <div className="wb-canvas-wrap">
@@ -821,16 +827,20 @@ export function InteractivePlayground() {
             </div>
 
             <div className="ins-block ins-code-block">
-              <div className="ins-tabs">
+              <div className="ins-tabs" role="tablist" aria-label="Inspector code view">
                 <button
                   type="button"
+                  role="tab"
+                  aria-selected={inspectorTab === 'geojson'}
                   className={inspectorTab === 'geojson' ? 'active' : ''}
                   onClick={() => setInspectorTab('geojson')}
                 >
-                  Live GeoJSON
+                  Live GeoJSON ({shapes.length})
                 </button>
                 <button
                   type="button"
+                  role="tab"
+                  aria-selected={inspectorTab === 'code'}
                   className={inspectorTab === 'code' ? 'active' : ''}
                   onClick={() => setInspectorTab('code')}
                 >
@@ -838,13 +848,18 @@ export function InteractivePlayground() {
                 </button>
               </div>
               {inspectorTab === 'geojson' ? (
-                <CodeBlock code={geojsonOutput} language="json" title="FeatureCollection" maxHeight={200} />
+                <CodeBlock
+                  code={geojsonOutput}
+                  language="json"
+                  title="FeatureCollection"
+                  maxHeight={260}
+                />
               ) : (
                 <CodeBlock
-                  code={activeToolDoc?.code ?? ''}
-                  language="tsx"
-                  title={activeToolDoc?.name ?? 'PolygonTool'}
-                  maxHeight={200}
+                  code={reactSnippet}
+                  language={mode === 'geofence' ? 'ts' : 'tsx'}
+                  title={reactTitle}
+                  maxHeight={260}
                 />
               )}
             </div>

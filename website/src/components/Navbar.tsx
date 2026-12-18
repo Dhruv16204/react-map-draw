@@ -1,14 +1,33 @@
-import { useState } from 'react'
-import { CheckIcon, CopyIcon, GitHubIcon } from './Icons'
+import { useEffect, useState } from 'react'
+import { CheckIcon, CloseIcon, CopyIcon, GitHubIcon, MenuIcon } from './Icons'
+
+const NAV_ITEMS = [
+  { href: '#playground', label: 'Playground' },
+  { href: '#installation', label: 'Get Started' },
+  { href: '#tools', label: 'Components' },
+  { href: '#utilities', label: 'Utilities' },
+  { href: '#types', label: 'Types' },
+  { href: '#faq', label: 'FAQ' },
+]
 
 export function Navbar() {
   const [copied, setCopied] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   async function copyInstall() {
     await navigator.clipboard.writeText('npm install react-map-draw')
     setCopied(true)
     window.setTimeout(() => setCopied(false), 1500)
   }
+
+  useEffect(() => {
+    if (!menuOpen) return
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
 
   return (
     <header className="site-nav">
@@ -24,12 +43,11 @@ export function Navbar() {
         </a>
 
         <nav className="nav-links" aria-label="Primary">
-          <a href="#playground">Playground</a>
-          <a href="#installation">Get Started</a>
-          <a href="#tools">Components</a>
-          <a href="#utilities">Utilities</a>
-          <a href="#types">Types</a>
-          <a href="#faq">FAQ</a>
+          {NAV_ITEMS.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label}
+            </a>
+          ))}
         </nav>
 
         <div className="nav-actions">
@@ -56,8 +74,40 @@ export function Navbar() {
           >
             <GitHubIcon />
           </a>
+          <button
+            type="button"
+            className="nav-menu-btn"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            {menuOpen ? <CloseIcon /> : <MenuIcon />}
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <nav id="mobile-nav" className="mobile-nav-drawer" aria-label="Mobile navigation">
+          <div className="container mobile-nav-inner">
+            <div className="mobile-nav-links">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+            <button className="mobile-install-btn" onClick={copyInstall} type="button">
+              <code>npm install react-map-draw</code>
+              <span className="copy-ind">{copied ? <CheckIcon /> : <CopyIcon />}</span>
+            </button>
+          </div>
+        </nav>
+      )}
     </header>
   )
 }

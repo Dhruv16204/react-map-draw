@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { GEOFENCE_CODE, GEOJSON_CODE, TYPES_CODE, UNITS_HOOKS_CODE } from '../data/docsData'
 import { CodeBlock } from './CodeBlock'
 
-type UtilFilter = 'all' | 'geofence' | 'geojson' | 'units'
+type UtilTab = 'geofence' | 'geojson' | 'units'
 
 type FnItem = { sig: string; desc: string }
 
 type UtilSection = {
-  id: Exclude<UtilFilter, 'all'>
+  id: UtilTab
   label: string
   title: string
   fileTitle: string
@@ -69,8 +69,7 @@ const UTIL_SECTIONS: UtilSection[] = [
 ]
 
 export function UtilitiesReference() {
-  const [filter, setFilter] = useState<UtilFilter>('all')
-  const visibleSections = filter === 'all' ? UTIL_SECTIONS : UTIL_SECTIONS.filter((s) => s.id === filter)
+  const [tab, setTab] = useState<UtilTab>('geofence')
 
   return (
     <>
@@ -86,31 +85,34 @@ export function UtilitiesReference() {
             </p>
           </div>
 
-          <div className="tool-tabs" role="group" aria-label="Filter utility categories">
-            <button
-              type="button"
-              aria-pressed={filter === 'all'}
-              className={`tool-tab ${filter === 'all' ? 'active' : ''}`}
-              onClick={() => setFilter('all')}
-            >
-              All Utilities ({UTIL_SECTIONS.length})
-            </button>
+          <div className="tool-tabs" role="tablist" aria-label="Utilities and hooks reference">
             {UTIL_SECTIONS.map((sec) => (
               <button
                 key={sec.id}
+                id={`util-tab-${sec.id}`}
                 type="button"
-                aria-pressed={filter === sec.id}
-                className={`tool-tab ${filter === sec.id ? 'active' : ''}`}
-                onClick={() => setFilter(sec.id)}
+                role="tab"
+                aria-selected={tab === sec.id}
+                aria-controls={`util-${sec.id}`}
+                className={`tool-tab ${tab === sec.id ? 'active' : ''}`}
+                onClick={() => setTab(sec.id)}
               >
                 {sec.label}
               </button>
             ))}
           </div>
 
-          <div className="util-stack">
-            {visibleSections.map((sec) => (
-              <article key={sec.id} id={`util-${sec.id}`} className="util-grid">
+          {UTIL_SECTIONS.map((sec) => {
+            const isActive = tab === sec.id
+            return (
+              <article
+                key={sec.id}
+                id={`util-${sec.id}`}
+                role="tabpanel"
+                aria-labelledby={`util-tab-${sec.id}`}
+                hidden={!isActive}
+                className="util-grid"
+              >
                 <div className="util-list-card">
                   <h3>{sec.title}</h3>
                   <ul className="fn-list">
@@ -124,8 +126,8 @@ export function UtilitiesReference() {
                 </div>
                 <CodeBlock code={sec.code} title={sec.fileTitle} language="ts" />
               </article>
-            ))}
-          </div>
+            )
+          })}
         </div>
       </section>
 
