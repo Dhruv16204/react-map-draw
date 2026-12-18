@@ -1,6 +1,6 @@
 {
   "name": "react-map-draw",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Lightweight, zero-dependency React toolkit for Google Maps drawing, geometry calculations, GeoJSON round-trips, and geofencing — modern DrawingManager replacement.",
   "type": "module",
   "sideEffects": false,
